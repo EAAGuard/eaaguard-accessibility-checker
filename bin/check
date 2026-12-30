@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Every check of the plugin; CI runs the same script. Needs the database of README.md in WP_TESTS_DB_*.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+step() { printf '\n== %s\n' "$1"; }
+
+step "syntax"
+find eaaguard-accessibility-checker tests bin -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+step "translations"
+bin/translations --check
+
+reports=()
+run() {
+  step "$1"
+  reports+=("build/$2.xml")
+  env "$3" php -d memory_limit=1G -d pcov.directory="$PWD/eaaguard-accessibility-checker" vendor/bin/phpunit --coverage-clover "build/$2.xml" "${@:4}"
+}
+mkdir -p build
+rm -f build/*.xml
+run "WordPress" wordpress WITH_WOOCOMMERCE= --exclude-group ms-required,woocommerce
+run "WordPress with WooCommerce" woocommerce WITH_WOOCOMMERCE=1 --exclude-group ms-required
+run "network" network WP_MULTISITE=1 --group ms-required
+
+step "coverage"
+php bin/coverage.php "${reports[@]}"
+echo "CHECK: ALL GREEN"

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Makes the template from the code, brings the texts of every language up to it and compiles them.
+# With --check nothing is changed: it fails when a text is missing, uncertain or out of date.
+set -euo pipefail
+cd "$(dirname "$0")/../eaaguard-accessibility-checker"
+domain=eaaguard-accessibility-checker
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+find . -name '*.php' -not -path './languages/*' | LC_ALL=C sort | xgettext --files-from=- --language=PHP --from-code=UTF-8 --no-wrap --add-comments=translators --omit-header \
+  --keyword=__ --keyword=_e --keyword=esc_html__ --keyword=esc_html_e --keyword=esc_attr__ --keyword=esc_attr_e --keyword=_n:1,2 --keyword=_x:1,2c --output="$work/body.pot"
+{
+  printf 'msgid ""\nmsgstr ""\n"Project-Id-Version: EAAGuard Accessibility Checker\\n"\n"MIME-Version: 1.0\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"\n"Content-Transfer-Encoding: 8bit\\n"\n"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\\n"\n\n'
+  cat "$work/body.pot"
+} > "$work/$domain.pot"
+
+if [ "${1:-}" = --check ]; then
+  cmp "$work/$domain.pot" "languages/$domain.pot" || { echo "The template is out of date: run bin/translations" >&2; exit 1; }
+  for language in de_DE fr_FR es_ES it_IT nl_NL; do
+    file="languages/$domain-$language.po"
+    msgcmp --use-untranslated "$file" "languages/$domain.pot" 2> /dev/null || { echo "$file does not fit the template" >&2; exit 1; }
+    [ -z "$(msgattrib --untranslated "$file")$(msgattrib --only-fuzzy "$file")" ] || { echo "$file has open texts" >&2; exit 1; }
+    msgfmt --check-format --output-file="$work/x.mo" "$file"
+    cmp "$work/x.mo" "languages/$domain-$language.mo" || { echo "$language is not compiled" >&2; exit 1; }
+  done
+  exit 0
+fi
+
+cp "$work/$domain.pot" "languages/$domain.pot"
+for language in de_DE fr_FR es_ES it_IT nl_NL; do
+  file="languages/$domain-$language.po"
+  [ -f "$file" ] || continue
+  msgmerge --quiet --no-wrap --no-fuzzy-matching --update --backup=none "$file" "languages/$domain.pot"
+  msgfmt --check-format --output-file="languages/$domain-$language.mo" "$file"
+done

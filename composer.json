@@ -1,0 +1,37 @@
+{
+  "name": "eaaguard/wordpress",
+  "description": "Tests of the EAAGuard plugin inside WordPress. The plugin itself has no dependencies.",
+  "type": "project",
+  "license": "GPL-2.0-or-later",
+  "require-dev": {
+    "phpunit/phpunit": "9.6.39",
+    "roots/wordpress-no-content": "7.2",
+    "woocommerce/woocommerce": "11.4.2",
+    "wp-phpunit/wp-phpunit": "7.2.0",
+    "yoast/phpunit-polyfills": "4.0.0"
+  },
+  "repositories": [
+    {
+      "type": "package",
+      "package": {
+        "name": "woocommerce/woocommerce",
+        "version": "11.4.2",
+        "type": "library",
+        "dist": {
+          "url": "https://downloads.wordpress.org/plugin/woocommerce.11.4.2.zip",
+          "type": "zip",
+          "shasum": "e8d27395701a617534190914e9e2ced71ad585a2"
+        }
+      }
+    }
+  ],
+  "autoload-dev": {
+    "psr-4": {
+      "EAAGuard\\AccessibilityChecker\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": false
+  }
+}

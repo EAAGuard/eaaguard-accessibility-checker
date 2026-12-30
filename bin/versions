@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Runs the tests with another version of WordPress and with the PHP of this shell: bin/versions 6.5.
+# It works in a copy under build/, so the locked versions stay as they are.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+copy="build/wordpress-$1"
+rm -rf "$copy"
+mkdir -p "$copy"
+cp -R eaaguard-accessibility-checker tests composer.json phpunit.xml.dist "$copy/"
+cd "$copy"
+composer remove --dev --no-update woocommerce/woocommerce
+composer require --dev --no-progress "roots/wordpress-no-content:~$1.0" "wp-phpunit/wp-phpunit:~$1.0"
+php -d memory_limit=1G vendor/bin/phpunit --no-coverage --exclude-group ms-required,woocommerce

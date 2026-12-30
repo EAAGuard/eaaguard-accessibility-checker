@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Makes build/eaaguard-accessibility-checker.zip from the last commit: what is not committed is not released.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+plugin=eaaguard-accessibility-checker
+version=$(sed -n 's/^ \* Version: *//p' "$plugin/$plugin.php")
+grep -qx "Stable tag: $version" "$plugin/readme.txt" && grep -q "VERSION = '$version'" "$plugin/src/Plugin.php" || { echo "The three version numbers differ" >&2; exit 1; }
+mkdir -p build
+git archive --format=zip --output="build/$plugin.zip" HEAD "$plugin"
+echo "build/$plugin.zip, version $version"

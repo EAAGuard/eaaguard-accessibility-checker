@@ -1,0 +1,588 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: EAAGuard Accessibility Checker\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/Admin/Actions.php:42
+msgid "You are not allowed to do this."
+msgstr "No tiene permiso para hacer esto."
+
+#: src/Admin/Actions.php:70
+msgid "The website was not connected because you refused it at EAAGuard."
+msgstr "El sitio web no se ha conectado porque usted lo ha rechazado en EAAGuard."
+
+#: src/Admin/Actions.php:71
+msgid "EAAGuard could not connect the website. Please try again."
+msgstr "EAAGuard no ha podido conectar el sitio web. Inténtelo de nuevo."
+
+#: src/Admin/Actions.php:78
+msgid "The website is connected."
+msgstr "El sitio web está conectado."
+
+#: src/Admin/Actions.php:81
+msgid "You did not start this connection, or you started it more than 15 minutes ago. Please press \"Connect\" again."
+msgstr "Usted no ha iniciado esta conexión, o la inició hace más de 15 minutos. Pulse de nuevo \"Conectar\"."
+
+#: src/Admin/Actions.php:106
+msgid "The website is disconnected."
+msgstr "El sitio web está desconectado."
+
+#: src/Admin/Actions.php:107
+msgid "The key is deleted here, but EAAGuard did not answer, so the key may still be valid there. Please end the access in your EAAGuard account under Settings, Password and access."
+msgstr "La clave se ha eliminado aquí, pero EAAGuard no ha respondido y puede que allí siga siendo válida. Ponga fin al acceso en su cuenta de EAAGuard, en Ajustes, Contraseña y acceso."
+
+#: src/Admin/Actions.php:115
+msgid "The website is confirmed. You can start the first scan now."
+msgstr "El sitio web está confirmado. Ya puede iniciar el primer análisis."
+
+#: src/Admin/Actions.php:123
+msgid "The scan will start soon. You can close this page in the meantime."
+msgstr "El análisis empezará pronto. Mientras tanto puede cerrar esta página."
+
+#: src/Admin/Actions.php:138
+msgid "WordPress could not create the page."
+msgstr "WordPress no ha podido crear la página."
+
+#: src/Admin/ConfirmationView.php:22
+msgid "Confirm the website"
+msgstr "Confirmar el sitio web"
+
+#: src/Admin/ConfirmationView.php:23
+msgid "Before the first scan EAAGuard checks that this website is yours. For this the plugin has added a small file to the website:"
+msgstr "Antes del primer análisis, EAAGuard comprueba que este sitio web es suyo. Para ello, el plugin ha añadido un pequeño archivo al sitio:"
+
+#: src/Admin/ConfirmationView.php:25
+msgid "EAAGuard has not been able to read it yet. Perhaps a cache is in the way, the whole website is behind a password, or the server does not pass such addresses on to WordPress. Try again, or confirm the website in your account with a meta tag or a DNS record."
+msgstr "EAAGuard todavía no ha podido leerlo. Quizá lo impida una caché, todo el sitio esté protegido con contraseña o el servidor no pase ese tipo de direcciones a WordPress. Inténtelo de nuevo, o confirme el sitio en su cuenta con una etiqueta meta o un registro DNS."
+
+#: src/Admin/ConfirmationView.php:27 src/Admin/Page.php:83
+msgid "Try again"
+msgstr "Intentar de nuevo"
+
+#: src/Admin/ConfirmationView.php:28
+msgid "Other ways in your account"
+msgstr "Otras formas en su cuenta"
+
+#: src/Admin/ConfirmationView.php:29
+msgid "I have confirmed it there"
+msgstr "Ya lo he confirmado allí"
+
+#. translators: %s: address of a website
+#: src/Admin/CopyView.php:13
+#, php-format
+msgid "This is a copy of %s, or the website has moved. The connection was made for that address and is not used here."
+msgstr "Esto es una copia de %s, o el sitio se ha trasladado. La conexión se hizo para esa dirección y aquí no se usa."
+
+#: src/Admin/CopyView.php:15
+msgid "To see results for this address, connect it separately. The original stays connected."
+msgstr "Para ver resultados de esta dirección, conéctela por separado. El original sigue conectado."
+
+#: src/Admin/CopyView.php:18
+msgid "Connect this website"
+msgstr "Conectar este sitio web"
+
+#: src/Admin/CopyView.php:19
+msgid "Remove the connection from this copy"
+msgstr "Quitar la conexión de esta copia"
+
+#: src/Admin/DashboardBox.php:26
+msgid "Accessibility: latest scan"
+msgstr "Accesibilidad: último análisis"
+
+#: src/Admin/DashboardBox.php:37
+msgid "Show the problems"
+msgstr "Ver los fallos"
+
+#: src/Admin/FailureText.php:15
+msgid "EAAGuard is not answering at the moment. Please try again in a few minutes."
+msgstr "EAAGuard no responde en este momento. Inténtelo de nuevo en unos minutos."
+
+#: src/Admin/FailureText.php:16
+msgid "The plugin could not read the answer from EAAGuard. Please try again, or update the plugin if there is a newer version."
+msgstr "El plugin no ha podido leer la respuesta de EAAGuard. Inténtelo de nuevo, o actualice el plugin si hay una versión más reciente."
+
+#: src/Admin/FailureText.php:17
+msgid "This connection was ended in the EAAGuard account, or nobody used it for 90 days. Please connect the website again."
+msgstr "Esta conexión se ha terminado en la cuenta de EAAGuard, o nadie la ha usado durante 90 días. Conecte de nuevo el sitio web."
+
+#: src/Admin/FailureText.php:18
+msgid "The EAAGuard account is locked. Please contact EAAGuard."
+msgstr "La cuenta de EAAGuard está bloqueada. Póngase en contacto con EAAGuard."
+
+#: src/Admin/FailureText.php:19
+msgid "The EAAGuard account has no paid plan at the moment. The website stays connected, and the results come back as soon as there is one."
+msgstr "La cuenta de EAAGuard no tiene ahora ningún plan de pago. El sitio sigue conectado, y los resultados vuelven en cuanto haya uno."
+
+#: src/Admin/FailureText.php:20
+msgid "You have used all the scans you can start yourself. Scheduled scans continue."
+msgstr "Ha usado todos los análisis que puede iniciar usted mismo. Los análisis programados continúan."
+
+#: src/Admin/FailureText.php:21
+msgid "This website is paused because your plan includes fewer websites. Choose a larger plan, or pause another website in your account."
+msgstr "Este sitio está en pausa porque su plan incluye menos sitios. Elija un plan mayor, o ponga otro sitio en pausa en su cuenta."
+
+#: src/Admin/FailureText.php:22
+msgid "A scan of this website is already waiting or running."
+msgstr "Ya hay un análisis de este sitio en espera o en curso."
+
+#: src/Admin/FailureText.php:23
+msgid "EAAGuard first has to check that this website is yours."
+msgstr "EAAGuard tiene que comprobar primero que este sitio web es suyo."
+
+#: src/Admin/FailureText.php:24
+msgid "EAAGuard could not read the confirmation file of this website."
+msgstr "EAAGuard no ha podido leer el archivo de confirmación de este sitio web."
+
+#: src/Admin/FailureText.php:25
+msgid "That was too many requests in a short time. Please wait a minute."
+msgstr "Han sido demasiadas peticiones en poco tiempo. Espere un minuto."
+
+#: src/Admin/FailureText.php:26
+msgid "This no longer exists. A newer scan may have replaced it."
+msgstr "Esto ya no existe. Quizá lo haya sustituido un análisis más reciente."
+
+#: src/Admin/FailureText.php:27
+msgid "EAAGuard did not accept this. Please try again."
+msgstr "EAAGuard no lo ha aceptado. Inténtelo de nuevo."
+
+#: src/Admin/FiguresView.php:19
+msgid "The last scan did not finish. You can see the reason in your account."
+msgstr "El último análisis no se ha completado. Puede ver el motivo en su cuenta."
+
+#: src/Admin/FiguresView.php:22
+msgid "There is no result yet."
+msgstr "Todavía no hay ningún resultado."
+
+#: src/Admin/FiguresView.php:31
+msgid "Pages checked"
+msgstr "Páginas analizadas"
+
+#: src/Admin/FiguresView.php:32
+msgid "Date of the scan"
+msgstr "Fecha del análisis"
+
+#. translators: %s: number of pages
+#: src/Admin/FiguresView.php:38
+#, php-format
+msgid "%s page did not open."
+msgid_plural "%s pages did not open."
+msgstr[0] "%s página no se ha abierto."
+msgstr[1] "%s páginas no se han abierto."
+
+#. translators: 1: number of pages checked, 2: number of pages to check
+#: src/Admin/FiguresView.php:48
+#, php-format
+msgid "A scan is running: %1$s of %2$s pages checked."
+msgstr "Hay un análisis en curso: %1$s de %2$s páginas analizadas."
+
+#: src/Admin/FiguresView.php:49
+msgid "A scan is waiting to start."
+msgstr "Hay un análisis en espera."
+
+#: src/Admin/IntroductionView.php:22
+msgid "EAAGuard scans your website for accessibility problems, for example pictures without a description, text with too little contrast or form fields without a label. Here you see what it found, and you can open the editor of the page right away."
+msgstr "EAAGuard busca fallos de accesibilidad en su sitio web, por ejemplo imágenes sin descripción, texto con poco contraste o campos de formulario sin etiqueta. Aquí ve lo que ha encontrado y puede abrir enseguida el editor de la página."
+
+#: src/Admin/IntroductionView.php:25
+msgid "The latest scan in figures"
+msgstr "El último análisis en cifras"
+
+#: src/Admin/IntroductionView.php:25
+msgid "Example: 48 pages checked, 3 critical, 9 serious, 5 moderate and 2 minor problems."
+msgstr "Ejemplo: 48 páginas analizadas, 3 fallos críticos, 9 graves, 5 medios y 2 leves."
+
+#: src/Admin/IntroductionView.php:26
+msgid "The problems, the most serious first"
+msgstr "Los fallos, primero los más graves"
+
+#: src/Admin/IntroductionView.php:26
+msgid "Example: a list with three problems, how serious they are and on how many pages they appear."
+msgstr "Ejemplo: una lista con tres fallos, su gravedad y en cuántas páginas aparecen."
+
+#: src/Admin/IntroductionView.php:27
+msgid "Each place, with a link to the editor"
+msgstr "Cada lugar, con un enlace al editor"
+
+#: src/Admin/IntroductionView.php:27
+msgid "Example: a picture without a description on the page \"Summer shoes\", what to change, and the link \"Edit this page\"."
+msgstr "Ejemplo: una imagen sin descripción en la página \"Zapatos de verano\", qué hay que cambiar y el enlace \"Editar esta página\"."
+
+#: src/Admin/IntroductionView.php:30
+msgid "What you need"
+msgstr "Qué necesita"
+
+#: src/Admin/IntroductionView.php:31
+msgid "The plugin is free. The results come from your EAAGuard account and are part of the paid plans: Starter, Pro and Business. If you have no account yet, you can create one when you connect."
+msgstr "El plugin es gratuito. Los resultados vienen de su cuenta de EAAGuard y forman parte de los planes de pago: Starter, Pro y Business. Si todavía no tiene cuenta, puede crearla al conectar."
+
+#: src/Admin/IntroductionView.php:34
+msgid "This website runs on your computer. You can connect it, but EAAGuard cannot reach it to scan it."
+msgstr "Este sitio web está en su ordenador. Puede conectarlo, pero EAAGuard no puede acceder a él para analizarlo."
+
+#: src/Admin/IntroductionView.php:38
+msgid "See the plans"
+msgstr "Ver los planes"
+
+#: src/Admin/IntroductionView.php:41
+msgid "Check the plan again"
+msgstr "Comprobar el plan de nuevo"
+
+#: src/Admin/IntroductionView.php:43
+msgid "Connect"
+msgstr "Conectar"
+
+#: src/Admin/IntroductionView.php:49
+msgid "Only a website with HTTPS can be connected. The address of this one under Settings, General begins with http://."
+msgstr "Solo se puede conectar un sitio web con HTTPS. La dirección de este, en Ajustes, Generales, empieza por http://."
+
+#: src/Admin/IntroductionView.php:52
+msgid "What is sent to EAAGuard"
+msgstr "Qué se envía a EAAGuard"
+
+#: src/Admin/IntroductionView.php:53
+msgid "Nothing before you press \"Connect\". Then the plugin sends the address of this website and of this page. After that it fetches your results when you open this page or the dashboard, and starts a scan when you press the button. It sends no data about your visitors, customers or orders."
+msgstr "Nada antes de que pulse \"Conectar\". Entonces el plugin envía la dirección de este sitio web y de esta página. Después recoge sus resultados cuando usted abre esta página o el escritorio, e inicia un análisis cuando pulsa el botón. No envía datos de sus visitantes, clientes o pedidos."
+
+#: src/Admin/IntroductionView.php:55
+msgid "How the plugin works"
+msgstr "Cómo funciona el plugin"
+
+#: src/Admin/IntroductionView.php:56
+msgid "Terms of Service"
+msgstr "Condiciones del servicio"
+
+#: src/Admin/IntroductionView.php:57
+msgid "Privacy Policy"
+msgstr "Política de privacidad"
+
+#: src/Admin/IntroductionView.php:68
+msgid "Example"
+msgstr "Ejemplo"
+
+#: src/Admin/IntroductionView.php:86
+msgid "Pictures have no description"
+msgstr "Hay imágenes sin descripción"
+
+#: src/Admin/IntroductionView.php:87
+msgid "Text has too little contrast"
+msgstr "El texto tiene poco contraste"
+
+#: src/Admin/IntroductionView.php:88
+msgid "Links have no text"
+msgstr "Hay enlaces sin texto"
+
+#. translators: %d: number of pages
+#: src/Admin/IntroductionView.php:92
+#, php-format
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d página"
+msgstr[1] "%d páginas"
+
+#: src/Admin/IntroductionView.php:100
+msgid "Summer shoes"
+msgstr "Zapatos de verano"
+
+#: src/Admin/IntroductionView.php:101
+msgid "Add a description to the picture."
+msgstr "Añada una descripción a la imagen."
+
+#: src/Admin/IntroductionView.php:102 src/Admin/ProblemView.php:69
+msgid "Edit this page"
+msgstr "Editar esta página"
+
+#: src/Admin/Menu.php:20 src/Admin/Page.php:31
+msgid "EAAGuard Accessibility Checker"
+msgstr "EAAGuard Accessibility Checker"
+
+#: src/Admin/Menu.php:37
+msgid "Open"
+msgstr "Abrir"
+
+#. translators: 1: a sentence about what went wrong, 2: date and time
+#: src/Admin/Page.php:64
+#, php-format
+msgid "%1$s These figures are from %2$s."
+msgstr "%1$s Estas cifras son del %2$s."
+
+#: src/Admin/Page.php:84 src/Admin/ResultsView.php:53
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#: src/Admin/PagerView.php:19
+msgid "Parts of the list"
+msgstr "Partes de la lista"
+
+#: src/Admin/PagerView.php:22
+msgid "Previous"
+msgstr "Anterior"
+
+#. translators: 1: number of the first line shown, 2: number of the last one, 3: number of all lines
+#: src/Admin/PagerView.php:25
+#, php-format
+msgid "%1$d to %2$d of %3$d"
+msgstr "%1$d a %2$d de %3$d"
+
+#: src/Admin/PagerView.php:27
+msgid "Next"
+msgstr "Siguiente"
+
+#: src/Admin/ProblemView.php:22
+msgid "Back to all problems"
+msgstr "Volver a todos los fallos"
+
+#. translators: %s: number of places
+#: src/Admin/ProblemView.php:29
+#, php-format
+msgid "%s place"
+msgid_plural "%s places"
+msgstr[0] "%s lugar"
+msgstr[1] "%s lugares"
+
+#. translators: %s: number of pages
+#: src/Admin/ProblemView.php:31
+#, php-format
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] "%s página"
+msgstr[1] "%s páginas"
+
+#. translators: 1: severity, for example "Serious", 2: for example "12 places", 3: for example "4 pages"
+#: src/Admin/ProblemView.php:33
+#, php-format
+msgid "%1$s, %2$s on %3$s."
+msgstr "%1$s, %2$s en %3$s."
+
+#: src/Admin/ProblemView.php:35
+msgid "Explanation of the rule (in English)"
+msgstr "Explicación de la regla (en inglés)"
+
+#: src/Admin/ProblemView.php:39
+msgid "This problem is on every checked page. It is probably in the theme or in a plugin."
+msgstr "Este fallo está en todas las páginas analizadas. Probablemente esté en el tema o en un plugin."
+
+#. translators: %s: a reason somebody has written
+#: src/Admin/ProblemView.php:43
+#, php-format
+msgid "Marked in your account as not a problem: %s"
+msgstr "Marcado en su cuenta como \"No es un fallo\": %s"
+
+#: src/Admin/ProblemView.php:59
+msgid "Only on phones"
+msgstr "Solo en móviles"
+
+#: src/Admin/ProblemView.php:60
+msgid "Only on computers"
+msgstr "Solo en ordenadores"
+
+#: src/Admin/ProblemView.php:79
+msgid "Element:"
+msgstr "Elemento:"
+
+#: src/Admin/ProblemsView.php:18
+msgid "Problems"
+msgstr "Fallos"
+
+#: src/Admin/ProblemsView.php:20
+msgid "The latest scan found no problems. An automatic check cannot find everything, so a person still has to look at the pages."
+msgstr "El último análisis no ha encontrado fallos. Una comprobación automática no puede encontrarlo todo, así que una persona todavía tiene que mirar las páginas."
+
+#: src/Admin/ProblemsView.php:23
+msgid "Problem"
+msgstr "Fallo"
+
+#: src/Admin/ProblemsView.php:23
+msgid "Severity"
+msgstr "Gravedad"
+
+#: src/Admin/ProblemsView.php:23
+msgid "Places"
+msgstr "Lugares"
+
+#: src/Admin/ProblemsView.php:23
+msgid "Pages"
+msgstr "Páginas"
+
+#: src/Admin/ProblemsView.php:23
+msgid "State"
+msgstr "Estado"
+
+#: src/Admin/ProblemsView.php:25
+msgid "Places with the same cause are grouped together, because one change usually repairs them all."
+msgstr "Los lugares con la misma causa están agrupados, porque normalmente un solo cambio los corrige todos."
+
+#: src/Admin/ProblemsView.php:59
+msgid "Marked as repaired"
+msgstr "Marcado como corregido"
+
+#: src/Admin/ProblemsView.php:60
+msgid "Repaired"
+msgstr "Corregido"
+
+#: src/Admin/ProblemsView.php:61
+msgid "Not checked yet"
+msgstr "Sin comprobar todavía"
+
+#: src/Admin/ProblemsView.php:62
+msgid "Still there"
+msgstr "Sigue ahí"
+
+#: src/Admin/ProblemsView.php:63
+msgid "Not a problem"
+msgstr "No es un fallo"
+
+#: src/Admin/ProblemsView.php:64
+msgctxt "state of a problem"
+msgid "Open"
+msgstr "Abierto"
+
+#: src/Admin/ResultsView.php:32
+msgid "Start a scan"
+msgstr "Iniciar un análisis"
+
+#: src/Admin/ResultsView.php:34
+msgid "Refresh"
+msgstr "Actualizar"
+
+#: src/Admin/ResultsView.php:36
+msgid "Open in EAAGuard"
+msgstr "Abrir en EAAGuard"
+
+#. translators: %s: date and time
+#: src/Admin/ResultsView.php:40
+#, php-format
+msgid "Last updated: %s."
+msgstr "Última actualización: %s."
+
+#: src/Admin/ResultsView.php:46
+msgid "Connection"
+msgstr "Conexión"
+
+#. translators: 1: name of the website in EAAGuard, 2: name of a plan
+#: src/Admin/ResultsView.php:50
+#, php-format
+msgid "Connected to the website \"%1$s\" in your EAAGuard account (plan: %2$s). If you disconnect, the results stay in the account."
+msgstr "Conectado con el sitio \"%1$s\" de su cuenta de EAAGuard (plan: %2$s). Si lo desconecta, los resultados se quedan en la cuenta."
+
+#: src/Admin/ResultsView.php:54
+msgid "An automatic check finds only the problems that can be detected in the code. A result without problems does not mean that the website complies with the law or with WCAG."
+msgstr "Una comprobación automática solo encuentra los fallos que se pueden detectar en el código. Un resultado sin fallos no significa que el sitio cumpla la ley o las WCAG."
+
+#. translators: %s: date and time
+#: src/Admin/ResultsView.php:67
+#, php-format
+msgid "Next scheduled scan: %s."
+msgstr "Próximo análisis programado: %s."
+
+#. translators: 1: scans left, 2: scans of the plan
+#: src/Admin/ResultsView.php:71
+#, php-format
+msgid "You can still start %1$d of %2$d scan yourself. The limit applies to 30 days."
+msgid_plural "You can still start %1$d of %2$d scans yourself. The limit applies to 30 days."
+msgstr[0] "Todavía puede iniciar usted mismo %1$d de %2$d análisis. El límite es para 30 días."
+msgstr[1] "Todavía puede iniciar usted mismo %1$d de %2$d análisis. El límite es para 30 días."
+
+#: src/Admin/ResultsView.php:73
+msgid "You have used all the scans you can start yourself within 30 days."
+msgstr "Ha usado todos los análisis que puede iniciar usted mismo en 30 días."
+
+#: src/Admin/ResultsView.php:75
+msgid "A larger plan includes more."
+msgstr "Un plan mayor incluye más."
+
+#: src/Admin/Severity.php:17
+msgid "Critical"
+msgstr "Crítico"
+
+#: src/Admin/Severity.php:18
+msgid "Serious"
+msgstr "Grave"
+
+#: src/Admin/Severity.php:19
+msgid "Moderate"
+msgstr "Medio"
+
+#: src/Admin/Severity.php:20
+msgid "Minor"
+msgstr "Leve"
+
+#: src/Admin/Severity.php:27
+msgid "Critical problems"
+msgstr "Fallos críticos"
+
+#: src/Admin/Severity.php:28
+msgid "Serious problems"
+msgstr "Fallos graves"
+
+#: src/Admin/Severity.php:29
+msgid "Moderate problems"
+msgstr "Fallos medios"
+
+#: src/Admin/Severity.php:30
+msgid "Minor problems"
+msgstr "Fallos leves"
+
+#: src/Admin/StatementView.php:23
+msgid "Accessibility statement"
+msgstr "Declaración de accesibilidad"
+
+#: src/Admin/StatementView.php:26
+msgid "There is no draft in your account yet. Create one there from the latest scan, and you can turn it into a page here."
+msgstr "Todavía no hay ningún borrador en su cuenta. Créelo allí a partir del último análisis y aquí podrá convertirlo en una página."
+
+#: src/Admin/StatementView.php:27
+msgid "Create a draft in your account"
+msgstr "Crear un borrador en su cuenta"
+
+#: src/Admin/StatementView.php:32
+msgid "The plugin can create a page from the draft in your account. The page stays a draft until you publish it. Before that, read it, complete it and remove the note at the top."
+msgstr "El plugin puede crear una página a partir del borrador de su cuenta. La página sigue siendo un borrador hasta que usted la publique. Antes, léala, complétela y quite la nota del principio."
+
+#: src/Admin/StatementView.php:38
+msgid "Change the draft in your account"
+msgstr "Cambiar el borrador en su cuenta"
+
+#. translators: %s: name of a language
+#: src/Admin/StatementView.php:47
+#, php-format
+msgid "Create a draft page: %s"
+msgstr "Crear una página en borrador: %s"
+
+#: src/Admin/StatementView.php:47
+#, php-format
+msgid "Create a new draft page: %s"
+msgstr "Crear una nueva página en borrador: %s"
+
+#. translators: %s: name of a language
+#: src/Admin/StatementView.php:50
+#, php-format
+msgid "Open the page: %s"
+msgstr "Abrir la página: %s"
+
+#: src/Admin/StatementView.php:58
+msgid "English"
+msgstr "Inglés"
+
+#: src/Admin/StatementView.php:59
+msgid "German"
+msgstr "Alemán"
+
+#: src/Admin/StatementView.php:60
+msgid "French"
+msgstr "Francés"
+
+#: src/Admin/StatementView.php:61
+msgid "Spanish"
+msgstr "Español"
+
+#: src/Admin/StatementView.php:62
+msgid "Italian"
+msgstr "Italiano"
+
+#: src/Admin/StatementView.php:63
+msgid "Dutch"
+msgstr "Neerlandés"

@@ -1,0 +1,4 @@
+/vendor/
+/.wp-content/
+/build/
+/.phpunit.result.cache

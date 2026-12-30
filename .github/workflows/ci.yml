@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  WP_TESTS_DB_HOST: 127.0.0.1:33071
+  WP_TESTS_DB_USER: root
+  WP_TESTS_DB_PASSWORD: test
+  WP_TESTS_DB_NAME: wordpress_test
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    services:
+      mysql: &mysql
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: test
+          MYSQL_DATABASE: wordpress_test
+        ports: ["33071:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -ptest"
+          --health-interval 2s --health-retries 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.3"
+          extensions: mysqli
+          coverage: pcov
+      - run: sudo apt-get install --yes gettext
+      - run: composer install --no-progress
+      # The same script runs locally before every push.
+      - run: bin/check
+
+  # The oldest and the newest versions the readme names.
+  versions:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: "8.1", wordpress: "6.5" }
+          - { php: "8.5", wordpress: "7.2" }
+    services:
+      mysql: *mysql
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli
+          coverage: none
+      - run: bin/versions ${{ matrix.wordpress }}
